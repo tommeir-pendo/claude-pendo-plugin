@@ -19,7 +19,8 @@ every email we sent in a month, with totals".
    `metricsScope=emailsDeliveredInPeriod` for opened, clicked and their rates. Both count by event date. Journey step metrics count visitors by when they *entered*, so they miss sends in
    the period to visitors who entered earlier. Don't use them for period totals.
 5. Guide steps: `getOrchestrateJourneyStepMetrics`. Label those counts as "visitors who entered in the period".
-6. Per active journey: `getOrchestrateJourneyMetrics` with no range, for the cumulative goal. Name its rule.
+6. Per active journey: `getOrchestrateJourneyMetrics` with no range, for the cumulative goal. Name its rule, and
+   give it as a share of the same call's entered only.
 
 **Call budget: at most 40 Pendo calls** (two for each email). Say it at the start.
 - When it runs out, report the coverage you reached: "covers 18 of 31 journeys, ranked by sends".
@@ -38,7 +39,7 @@ every email we sent in a month, with totals".
 and bounced come from the default scope.
 
 **Trust label** on each headline number:
-- *Exact*: read directly.
+- *Exact*: read directly. Opens and clicks are "as recorded" instead: some are automatic.
 - *At least*: a lower bound from lists that stopped short.
 - *Estimated*: test or operational classification.
 

@@ -29,7 +29,7 @@ more (up to 500). The defaults look like a complete answer and aren't. Summary c
 | `getOrchestrateJourneyMetrics` | Entered, completed, goal achievers | — | With a date range, `visitorsAchievedGoal` and `goalAttainmentRate` are **dropped**. Goal numbers are cumulative only |
 | `getOrchestrateJourneyStepMetrics` | Per message step, visitors who **entered within the date range and whose event is also in it**. Events after the end date aren't counted | — | Counts are unique visitors per step, never emails |
 | `getOrchestrateJourneyStepVisitors` | Per visitor, one step, entrants in the range, events in the range | ≤ 5,000 rows. `summary.numVisitors` is the full count; `summary.truncated` | Rows sorted by visitor ID. `eventType` decides who appears |
-| `getOrchestrateJourneyVisitors` | Who is in the journey **now** (point in time, `meta.evaluatedAt`) | ≤ 5,000 rows. `summary.numVisitors` is uncapped; `summary.truncated` | Default filter is `active`: use `all` for everyone who ever entered. Each row has `enteredAt` and `stepVisits[].enteredAt`. `meta.enrollmentAvailable=false` means no list yet |
+| `getOrchestrateJourneyVisitors` | Who is in the journey **now** (point in time, `meta.evaluatedAt`) | ≤ 5,000 rows. `summary.numVisitors` is uncapped; `summary.truncated` | Default filter is `active`: use `all` for everyone who ever entered. Each row has `enteredAt` and `stepVisits[].enteredAt`. A row with `cycle` re-entered: its `stepVisits` and `completed` cover the current pass only. `meta.enrollmentAvailable=false` means no list yet |
 | `getOrchestrateVisitorJourneyState` | One visitor, all active or paused journeys | ≤ 5,000 | **Omits journeys where the visitor hit the entry throttle.** Ended journeys may be missing. `awaitingMessage` can stay true after the message was sent or bounced: check `getOrchestrateVisitorEmails` before saying a message is still pending |
 | `getOrchestrateVisitorEmails` | One visitor, emails in the range | ≤ 5,000. `summary.truncated` | One visitor per call. `eventType` defaults to opened: pass `delivered` (or `sent`) to count what the visitor received |
 | `listOrchestrateEmails` | Standalone **and** journey emails | `limit` ≤ 500 with `offset`. **No total** | Has a `name` filter. Survey emails are excluded |
@@ -61,7 +61,8 @@ scale. Bounced means hard bounces only.
 **Toggle goals.** A goal on a toggle feature counts the click whether it turned something on or off. Say
 "used the toggle", never "enabled". Read the goal item with `getEntity` to see what it is.
 
-**Completed.** `visitorsCompleted` means the visitor reached an exit step or aged out. It is not goal attainment.
+**Completed.** `visitorsCompleted` means the visitor reached an exit step, aged out or, when the goal is required,
+reached the goal. It is not goal attainment.
 
 **Entered.** Visitors with the journey's entry tag. With a date range, it is filtered on when they were tagged,
 not on event dates.
@@ -130,7 +131,8 @@ sample.
    item belongs to one app: use the id of the item you found, never a same-named page or feature in the journey's
    app, which is a different item and can show 0 events. Name the item's app in the answer.
 
-Never say "there's no usage data for X" until you've searched every app and checked for events.
+Never say "there's no usage data for X" until you've searched every app and checked for events. Then name what
+you searched.
 
 **Visitors with no email address** (they can't be sent anything):
 - Find which field the emails send to. Read `recipientMetadataPropertyName` in each email step's `emailSettings`
@@ -200,9 +202,10 @@ can exceed its entered. When two windows don't add up, say so and don't split th
 today's segment. If 25% or more already did it, say the goal is weak. At 50% or more, say it tells you nothing.
 
 **Test and operational sends.**
-- Treat a send as a likely test when it went to five visitors or fewer.
-- Treat a name with "test", "internal", "incident" or "outage" as a likely test or operational send.
-- Both are heuristics: label them and keep them out of campaign totals.
+- Treat a name with "test", "internal", "incident" or "outage" as a whole word as a likely test or operational
+  send. Label it a heuristic and keep it out of campaign totals.
+- A send to five visitors or fewer is a *small send*, not a test: one-to-one account emails look the same. Show
+  small sends on their own line.
 
 ---
 

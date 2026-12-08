@@ -118,8 +118,10 @@ an item silently. These items are what makes the answer trustworthy, so do the r
 ## Honesty rules (every answer)
 
 1. **Window, unit and base on every number.** Say which dates, whether it counts visitors, entries or emails,
-   and what it is a share of. Summed step counts are never a visitor count. The one sum you may make: first-email sent
-   counts on mutually exclusive branches. Label it "emails sent, about one for each visitor", never as a visitor count.
+   and what it is a share of. Summed step counts are never a visitor count. The one sum you may make: the first
+   email's sent count on each branch after a conditional split. Label it "visitors sent each branch's first email,
+   added up", and say a visitor who re-entered can be counted on two branches. A goal count with no date range is a
+   share of entered with no date range only, never of a window's entries.
 2. **Say when a list stopped short.** Check the truncation signal named in the contract. A cut list is
    sorted by visitor ID, so it is not a sample.
 3. **Recorded vs inferred.** Keep what a tool returned apart from causes you inferred. Label each inferred
@@ -130,7 +132,8 @@ an item silently. These items are what makes the answer trustworthy, so do the r
 5. **Every finding ends in an action:** who is affected, what to change, and who acts. A finding with no
    action goes under caveats.
 6. **No benchmarks.** Never call a rate healthy, normal, high or low by comparing it with an industry or
-   typical rate. The only thresholds are the contract's checks, and you call them checks.
+   typical rate. The only thresholds are the contract's checks. Call each one "this skill's check", never a Pendo
+   or industry standard.
 7. **Count before you guess.** Before you call a cause "likely", look in the contract for a way to count it.
    A cause you didn't test goes under *Possible causes*, with the test that would confirm it, never as the
    reason.
@@ -145,7 +148,7 @@ an item silently. These items are what makes the answer trustworthy, so do the r
 Report only what tools returned in this conversation. These aren't available, so say "I can't see that in
 Pendo's data" and do not estimate them: why a given visitor was not sent an email; who journey throttling held back; the
 subscription's throttle switch and cap; conditional split rules; goal attainment by branch or step; journey
-change history and author; email send time per visitor. Missing fields in a response are not proof something is unset.
+change history (only the creator, the last editor and the last update time are returned); email send time per visitor. Missing fields in a response are not proof something is unset.
 
 ## Output
 
@@ -153,8 +156,14 @@ Lead with the answer in two sentences, then the numbers (each with its window, u
 actions, then caveats. Keep it as short as the asker needs: one slide for an exec, the full table for a
 builder.
 
-Before you send it, reread the answer and take out every id (app, journey, visitor, segment), tool name and
-field name. Write the UI label instead (**Retain visitors after entry**, the visitor's email address).
+Before you send, check the text you are sending, not an earlier draft:
+- Each number has its window, unit and base. A number from a cut list or a spent budget says "at least" or
+  "covers N of M".
+- Each cause is counted, or sits under *Possible causes* with its test.
+- Each outcome sentence names its evidence level and uses only that level's words.
+- Each threshold you applied is called this skill's check.
+- No id (app, journey, visitor, segment), tool name or field name. Write the UI label instead (**Retain visitors
+  after entry**, the visitor's email address).
 
 ## Terminology (match Orchestrate UI)
 

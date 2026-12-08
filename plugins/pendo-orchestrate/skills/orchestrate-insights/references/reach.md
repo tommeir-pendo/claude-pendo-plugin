@@ -52,7 +52,7 @@ different visitors and windows. Put it under possible causes, with the read that
 - Visitors whose wait ends after the schedule end: they will never reach the step.
 - Mutually exclusive branches. When a conditional split sends each visitor down one branch, the first email's sent
   count on each other branch, over the same dates, is a counted lower bound for routing. Report it as counted,
-  labelled "emails sent, about one for each visitor", before you list routing as a possible cause. You can't read
+  labelled "visitors sent each branch's first email, added up", before you list routing as a possible cause. You can't read
   the split rule, so don't say who it chose or why.
 - Visitors already marked completed (`completed=true`) before the step, whether by an exit step or a required goal.
 - Bounces, from step metrics. A bounce happens after a send, so it never explains a missing send.
